@@ -1,31 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
   <title>Sorting Visualizer</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<h1>Sorting Visualizer</h1>
+<h1>⚡ AlgoVision</h1>
+<p>Interactive Sorting Explorer</p>
 
 <div class="controls">
+
   <select id="algo">
     <option value="bubble">Bubble Sort</option>
     <option value="selection">Selection Sort</option>
     <option value="insertion">Insertion Sort</option>
   </select>
 
-  <button onclick="generateArray()">New Array</button>
-  <button onclick="prevStep()">Prev</button>
-  <button onclick="nextStep()">Next</button>
+  <br><br>
 
-  <label>Speed:</label>
-  <input type="range" id="speed" min="50" max="1000" value="300">
+  <input type="text" id="userInput" placeholder="Enter numbers (10,20,30)">
+  <button onclick="useUserArray()">Use Input</button>
+
+  <br><br>
+
+  <button onclick="generateArray()">Random</button>
+  <button onclick="prevStep()">⏮ Prev</button>
+  <button onclick="nextStep()">Next ⏭</button>
+  <button onclick="autoPlay()">▶ Play</button>
+  <button onclick="pause()">⏸ Pause</button>
+
+  <br><br>
+
+  Speed:
+  <input type="range" id="speed" min="100" max="800" value="300">
+
+  <p>Steps: <span id="stepCount">0</span></p>
+
 </div>
 
 <div id="array"></div>
 
-<script src="scrpt.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
