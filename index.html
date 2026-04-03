@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorting Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Sorting Visualizer</h1>
+
+<div class="controls">
+  <select id="algo">
+    <option value="bubble">Bubble Sort</option>
+    <option value="selection">Selection Sort</option>
+    <option value="insertion">Insertion Sort</option>
+  </select>
+
+  <button onclick="generateArray()">New Array</button>
+  <button onclick="prevStep()">Prev</button>
+  <button onclick="nextStep()">Next</button>
+
+  <label>Speed:</label>
+  <input type="range" id="speed" min="50" max="1000" value="300">
+</div>
+
+<div id="array"></div>
+
+<script src="scrpt.js"></script>
+</body>
+</html>
