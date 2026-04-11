@@ -1,67 +1,107 @@
 let arr = [];
 let steps = [];
 let currentStep = 0;
+let interval = null;
 
-function generateArray() {
-  arr = [];
-  steps = [];
-  currentStep = 0;
-
-  for (let i = 0; i < 20; i++) {
-    arr.push(Math.floor(Math.random() * 100));
-  }
-
-  generateSteps();
-  render(arr);
-}
-
-function render(array) {
+  function render(array) {
   const container = document.getElementById("array");
   container.innerHTML = "";
 
   array.forEach(val => {
     const bar = document.createElement("div");
     bar.classList.add("bar");
+
     bar.style.height = val * 3 + "px";
+
+    // CREATE TEXT
+    const label = document.createElement("span");
+    label.innerText = val;
+
+    bar.appendChild(label);
+
     container.appendChild(bar);
   });
 }
 
-function saveStep(array) {
-  steps.push([...array]);
+  array.forEach(val => {
+    const bar = document.createElement("div");
+    bar.classList.add("bar");
+
+    bar.style.height = val * 3 + "px";
+
+    // CREATE TEXT
+    const label = document.createElement("span");
+    label.innerText = val;
+
+    bar.appendChild(label);
+
+    container.appendChild(bar);
+  });
+
+
+function saveStep(a) {
+  steps.push([...a]);
+}
+
+function updateStep() {
+  document.getElementById("stepCount").innerText = currentStep;
+}
+
+function generateArray() {
+  arr = [];
+  for (let i = 0; i < 15; i++) {
+    arr.push(Math.floor(Math.random() * 100));
+  }
+  currentStep = 0;
+  generateSteps();
+  render(arr);
+  updateStep();
+}
+
+function useUserArray() {
+  let input = document.getElementById("userInput").value;
+
+  arr = input.split(",").map(x => parseInt(x.trim()));
+  arr = arr.filter(x => !isNaN(x));
+
+  currentStep = 0;
+  generateSteps();
+  render(arr);
+  updateStep();
 }
 
 function nextStep() {
-  if (steps.length === 0) return;
-
   if (currentStep < steps.length) {
     render(steps[currentStep]);
     currentStep++;
+    updateStep();
   }
 }
 
 function prevStep() {
-  if (steps.length === 0) return;
-
   if (currentStep > 0) {
     currentStep--;
     render(steps[currentStep]);
+    updateStep();
   }
 }
 
 function autoPlay() {
-  if (steps.length === 0) return;
-
   let speed = document.getElementById("speed").value;
 
-  let interval = setInterval(() => {
+  interval = setInterval(() => {
     if (currentStep >= steps.length) {
       clearInterval(interval);
     } else {
       render(steps[currentStep]);
       currentStep++;
+      updateStep();
     }
   }, speed);
+}
+
+function pause() {
+  clearInterval(interval);
 }
 
 function generateSteps() {
@@ -73,9 +113,9 @@ function generateSteps() {
   if (algo === "bubble") bubbleSort(temp);
   if (algo === "selection") selectionSort(temp);
   if (algo === "insertion") insertionSort(temp);
-
-  console.log("Steps generated:", steps.length); // DEBUG
 }
+
+/* SORTING ALGORITHMS */
 
 function bubbleSort(a) {
   for (let i = 0; i < a.length; i++) {
@@ -91,11 +131,9 @@ function bubbleSort(a) {
 function selectionSort(a) {
   for (let i = 0; i < a.length; i++) {
     let min = i;
-
     for (let j = i + 1; j < a.length; j++) {
       if (a[j] < a[min]) min = j;
     }
-
     if (min !== i) {
       [a[i], a[min]] = [a[min], a[i]];
       saveStep(a);
@@ -119,5 +157,4 @@ function insertionSort(a) {
   }
 }
 
-// IMPORTANT: run at start
 generateArray();
